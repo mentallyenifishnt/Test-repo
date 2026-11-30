@@ -10,4 +10,5 @@ GlideGravityScale = 1.0
 GlideMaxVelocity = 100.0
 MaxGlideStamina = 5.0
 JumpCutForce = 5.0
+DownwardsVelocity = 3.0
 metadata/_custom_type_script = "uid://jgyxv8aoyant"

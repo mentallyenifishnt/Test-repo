@@ -46,6 +46,7 @@ func _physics_process(delta: float) -> void:
 	if Input.is_action_just_pressed("Jump") and (is_on_floor() or currentAirJumps < Stats.MaxAirJumps):
 		if Input.is_action_pressed("Down"):
 			set_collision_mask_value(1, false)
+			velocity.y = Stats.DownwardsVelocity * JumpForceMultiplier
 			await get_tree().create_timer(0.2).timeout
 			set_collision_mask_value(1, true)
 			pass

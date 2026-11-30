@@ -7,7 +7,6 @@ extends Area2D
 func _on_body_entered(body):
 	if body.has_method("TakeDamage"):
 		body.TakeDamage(damage)
-	print(body.name)
 	if body.name == "Player":
 		queue_free()
 

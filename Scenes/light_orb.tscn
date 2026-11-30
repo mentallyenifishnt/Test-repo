@@ -1,0 +1,17 @@
+[gd_scene format=3 uid="uid://b5vruf3csjsvc"]
+
+[ext_resource type="Texture2D" uid="uid://cfwh7yxtelr20" path="res://Images/Sprites/Light orb.png" id="2_gv4hi"]
+[ext_resource type="Script" uid="uid://c161vmoe41n81" path="res://Scripts/LightOrb.gd" id="2_t2776"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_n3rge"]
+
+[node name="Light Orb" type="Area2D" unique_id=1571198115]
+script = ExtResource("2_t2776")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=97440662]
+scale = Vector2(0.02, 0.02)
+texture = ExtResource("2_gv4hi")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1623504427]
+position = Vector2(0, 8)
+shape = SubResource("CircleShape2D_n3rge")

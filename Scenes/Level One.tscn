@@ -5,6 +5,9 @@
 [ext_resource type="Texture2D" uid="uid://d04aeigorso2u" path="res://Images/Sprites/icon.svg" id="2_smgeq"]
 [ext_resource type="PackedScene" uid="uid://m78e7gpraocs" path="res://Scenes/bullet.tscn" id="5_q28ef"]
 [ext_resource type="PackedScene" uid="uid://dx7hjwyihmspf" path="res://Scenes/Spawner.tscn" id="5_wpeww"]
+[ext_resource type="Script" uid="uid://cui8lrleh2efh" path="res://Scripts/pause.gd" id="6_q28ef"]
+[ext_resource type="PackedScene" uid="uid://b5vruf3csjsvc" path="res://Scenes/light_orb.tscn" id="7_tm3c5"]
+[ext_resource type="Script" uid="uid://bwvhwgbjb1lg6" path="res://Scripts/Score.gd" id="8_s3bbs"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_n3rge"]
 size = Vector2(124.99997, 128.94737)
@@ -16,7 +19,6 @@ scale = Vector2(2.705, 2.705)
 
 [node name="Player" parent="." unique_id=603263584 node_paths=PackedStringArray("PlayerSpot") instance=ExtResource("1_wss3j")]
 position = Vector2(106, 414)
-JumpForceMultiplier = 100.0
 StaminaDrainRate = 2.0
 PlayerSpot = NodePath("../Ground/Player spot")
 
@@ -58,3 +60,54 @@ MaxPosition = 30.0
 MinPosition = 50.0
 Player = NodePath("../Player")
 SpawnScene = ExtResource("5_q28ef")
+
+[node name="Pause node" type="Node" parent="." unique_id=1700459297 node_paths=PackedStringArray("Canvas")]
+process_mode = 3
+script = ExtResource("6_q28ef")
+Canvas = NodePath("CanvasLayer")
+
+[node name="CanvasLayer" type="CanvasLayer" parent="Pause node" unique_id=878875642]
+visible = false
+
+[node name="ColorRect" type="ColorRect" parent="Pause node/CanvasLayer" unique_id=1807720463]
+offset_left = -78.0
+offset_top = -71.0
+offset_right = 1166.0
+offset_bottom = 662.0
+color = Color(0, 0, 0, 0.38039216)
+
+[node name="Control" type="Control" parent="Pause node/CanvasLayer" unique_id=1524855845]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 261.0
+offset_bottom = 134.0
+
+[node name="Button" type="Button" parent="Pause node/CanvasLayer/Control" unique_id=532371992]
+layout_mode = 0
+offset_left = 518.0
+offset_top = 112.0
+offset_right = 607.0
+offset_bottom = 167.0
+action_mode = 0
+text = "Resume"
+
+[node name="Light Orb" parent="." unique_id=1571198115 instance=ExtResource("7_tm3c5")]
+position = Vector2(101, 188)
+
+[node name="Score Node" type="Node" parent="." unique_id=1845454375]
+script = ExtResource("8_s3bbs")
+
+[node name="CanvasLayer" type="CanvasLayer" parent="Score Node" unique_id=1323262900]
+
+[node name="Control" type="Control" parent="Score Node" unique_id=666184260]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="Label" type="Label" parent="Score Node/Control" unique_id=1220646546]
+layout_mode = 0
+offset_right = 40.0
+offset_bottom = 23.0
+
+[connection signal="pressed" from="Pause node/CanvasLayer/Control/Button" to="Pause node" method="_on_button_pressed"]

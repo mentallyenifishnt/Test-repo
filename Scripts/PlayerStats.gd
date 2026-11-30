@@ -9,3 +9,4 @@ extends Resource
 @export var JumpCutForce: float
 @export var MaxHealth: int = 3
 @export var MaxAirJumps: int = 1
+@export var DownwardsVelocity: float
