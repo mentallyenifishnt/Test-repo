@@ -1,0 +1,11 @@
+class_name PlayerStats
+extends Resource
+
+@export var JumpForce: float
+@export var GravityScale: float
+@export var GlideGravityScale: float
+@export var GlideMaxVelocity: float
+@export var MaxGlideStamina: float
+@export var JumpCutForce: float
+@export var MaxHealth: int = 3
+@export var MaxAirJumps: int = 1

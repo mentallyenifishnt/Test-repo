@@ -16,14 +16,8 @@ scale = Vector2(2.705, 2.705)
 
 [node name="Player" parent="." unique_id=603263584 node_paths=PackedStringArray("PlayerSpot") instance=ExtResource("1_wss3j")]
 position = Vector2(106, 414)
-JumpForce = 9.0
 JumpForceMultiplier = 100.0
-GravityScale = 1.7
-GlideGravityScale = 0.5
-GlideMaxVelocity = 100.0
-MaxGlideStamina = 3.0
 StaminaDrainRate = 2.0
-JumpCutForce = 1.5
 PlayerSpot = NodePath("../Ground/Player spot")
 
 [node name="Camera2D" type="Camera2D" parent="Player" unique_id=801995723]
@@ -35,6 +29,8 @@ position_smoothing_enabled = true
 [node name="Ground" type="StaticBody2D" parent="." unique_id=412011969 groups=["ground"]]
 position = Vector2(560, 602)
 scale = Vector2(9.3, 0.675)
+collision_layer = 2
+collision_mask = 2
 metadata/_edit_group_ = true
 
 [node name="Sprite2D" type="Sprite2D" parent="Ground" unique_id=180043182]

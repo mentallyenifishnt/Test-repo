@@ -1,25 +1,20 @@
 extends CharacterBody2D
 
-@export var JumpForce: float
+@export var Stats: PlayerStats
 @export var JumpForceMultiplier: float
-@export var GravityScale: float
-@export var GlideGravityScale: float
-@export var GlideMaxVelocity: float
-@export var MaxGlideStamina: float
 @export var StaminaDrainRate: float
 var currentStamina: float
+var currentAirJumps: int
 var IsGliding: bool
 
-@export var JumpCutForce: float
 @export var PlayerSpot: Node2D
 var currentHealth: int 
-@export var MaxHealth: int = 3
 func _ready():
-	currentHealth = MaxHealth
-	currentStamina = MaxGlideStamina
+	currentHealth = Stats.MaxHealth
+	currentStamina = Stats.MaxGlideStamina
 
 func TakeDamage(Damage):
-	currentHealth -=Damage
+	currentHealth -= Damage
 	if currentHealth == 0:
 		die()
 	
@@ -35,22 +30,31 @@ func _process(delta: float) -> void:
 
 func _physics_process(delta: float) -> void:
 	move_and_slide()
-	var trueJumpForce = JumpForce * JumpForceMultiplier
 	global_position.x = PlayerSpot.global_position.x
 	if not is_on_floor():
 		if IsGliding:
-			if velocity.y > GlideMaxVelocity:
-				velocity.y = GlideMaxVelocity
+			if velocity.y > Stats.GlideMaxVelocity:
+				velocity.y = Stats.GlideMaxVelocity
 			else:
-				velocity += get_gravity() * GravityScale * delta
+				velocity += get_gravity() * Stats.GravityScale * delta
 		else:
-			velocity += get_gravity() * GravityScale * delta
+			velocity += get_gravity() * Stats.GravityScale * delta
 	else:
-		currentStamina = MaxGlideStamina
+		currentStamina = Stats.MaxGlideStamina
+		currentAirJumps = 0
 	
-	if Input.is_action_just_pressed("Jump") and is_on_floor():
-		velocity.y = -trueJumpForce
-		
+	if Input.is_action_just_pressed("Jump") and (is_on_floor() or currentAirJumps < Stats.MaxAirJumps):
+		if Input.is_action_pressed("Down"):
+			set_collision_mask_value(1, false)
+			await get_tree().create_timer(0.2).timeout
+			set_collision_mask_value(1, true)
+			pass
+		else:
+			Jump()
 	if velocity.y < 0 and Input.is_action_pressed("Jump") == false:
-		velocity.y /= JumpCutForce
-	print(currentStamina)
+		velocity.y /= Stats.JumpCutForce
+func Jump() -> void:
+	var trueJumpForce = Stats.JumpForce * JumpForceMultiplier
+	velocity.y = -trueJumpForce
+	if not is_on_floor():
+		currentAirJumps += 1

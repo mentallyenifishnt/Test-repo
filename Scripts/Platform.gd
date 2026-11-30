@@ -8,7 +8,7 @@ func _ready() -> void:
 	$Sprite2D.scale.x = Size 
 	$CollisionShape2D.scale.x = Size
 
-func _physics_process(delta: float) -> void:
+func _physics_process(_delta: float) -> void:
 	position.x -= MoveSpeed
 	pass
 
