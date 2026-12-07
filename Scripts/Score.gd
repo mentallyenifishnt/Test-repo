@@ -1,5 +1,6 @@
 extends Node
+@onready var scoreCount = $"../../CanvasLayer/Label"
 var score: int
 func Add_Score():
-	print("score get")
 	score += 1
+	scoreCount.text = "Score: " + str(score) 

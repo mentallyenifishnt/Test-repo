@@ -42,5 +42,5 @@ flip_h = true
 position = Vector2(-18, -28)
 shape = SubResource("RectangleShape2D_wpeww")
 
-[node name="Node" type="Node" parent="." unique_id=1162226568]
+[node name="Score" type="Node" parent="." unique_id=1162226568]
 script = ExtResource("4_dewec")

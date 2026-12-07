@@ -7,10 +7,11 @@
 [ext_resource type="PackedScene" uid="uid://dx7hjwyihmspf" path="res://Scenes/Spawner.tscn" id="5_wpeww"]
 [ext_resource type="Script" uid="uid://cui8lrleh2efh" path="res://Scripts/pause.gd" id="6_q28ef"]
 [ext_resource type="PackedScene" uid="uid://b5vruf3csjsvc" path="res://Scenes/light_orb.tscn" id="7_tm3c5"]
-[ext_resource type="Script" uid="uid://bwvhwgbjb1lg6" path="res://Scripts/Score.gd" id="8_s3bbs"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_n3rge"]
 size = Vector2(124.99997, 128.94737)
+
+[sub_resource type="LabelSettings" id="LabelSettings_n3rge"]
 
 [node name="LevelOne" type="Node2D" unique_id=703738129]
 
@@ -94,20 +95,15 @@ text = "Resume"
 [node name="Light Orb" parent="." unique_id=1571198115 instance=ExtResource("7_tm3c5")]
 position = Vector2(101, 188)
 
-[node name="Score Node" type="Node" parent="." unique_id=1845454375]
-script = ExtResource("8_s3bbs")
+[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=490210430]
 
-[node name="CanvasLayer" type="CanvasLayer" parent="Score Node" unique_id=1323262900]
-
-[node name="Control" type="Control" parent="Score Node" unique_id=666184260]
-layout_mode = 3
-anchors_preset = 0
-offset_right = 40.0
-offset_bottom = 40.0
-
-[node name="Label" type="Label" parent="Score Node/Control" unique_id=1220646546]
-layout_mode = 0
-offset_right = 40.0
-offset_bottom = 23.0
+[node name="Label" type="Label" parent="CanvasLayer" unique_id=1609835045]
+unique_name_in_owner = true
+offset_left = 23.0
+offset_top = 19.0
+offset_right = 84.0
+offset_bottom = 42.0
+text = "Score: 0"
+label_settings = SubResource("LabelSettings_n3rge")
 
 [connection signal="pressed" from="Pause node/CanvasLayer/Control/Button" to="Pause node" method="_on_button_pressed"]
