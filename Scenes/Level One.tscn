@@ -7,11 +7,26 @@
 [ext_resource type="PackedScene" uid="uid://dx7hjwyihmspf" path="res://Scenes/Spawner.tscn" id="5_wpeww"]
 [ext_resource type="Script" uid="uid://cui8lrleh2efh" path="res://Scripts/pause.gd" id="6_q28ef"]
 [ext_resource type="PackedScene" uid="uid://b5vruf3csjsvc" path="res://Scenes/light_orb.tscn" id="7_tm3c5"]
+[ext_resource type="Script" uid="uid://8lyoavw8ckje" path="res://Scenes/HealthBar.gd" id="8_s3bbs"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_n3rge"]
 size = Vector2(124.99997, 128.94737)
 
 [sub_resource type="LabelSettings" id="LabelSettings_n3rge"]
+
+[sub_resource type="GDScript" id="GDScript_tovyt"]
+script/source = "extends CanvasLayer
+
+
+# Called when the node enters the scene tree for the first time.
+func _ready() -> void:
+	pass # Replace with function body.
+
+
+# Called every frame. 'delta' is the elapsed time since the previous frame.
+func _process(delta: float) -> void:
+	pass
+"
 
 [node name="LevelOne" type="Node2D" unique_id=703738129]
 
@@ -105,5 +120,29 @@ offset_right = 84.0
 offset_bottom = 42.0
 text = "Score: 0"
 label_settings = SubResource("LabelSettings_n3rge")
+
+[node name="Health Bar" type="CanvasLayer" parent="." unique_id=78206320]
+script = SubResource("GDScript_tovyt")
+
+[node name="ProgressBar" type="ProgressBar" parent="Health Bar" unique_id=1754321805]
+offset_right = 4.0
+offset_bottom = 27.0
+
+[node name="CanvasLayer2" type="CanvasLayer" parent="." unique_id=2078593832]
+
+[node name="HealthBar" type="ProgressBar" parent="CanvasLayer2" unique_id=1926397624]
+anchors_preset = -1
+anchor_left = 0.43055555
+anchor_right = 0.5347222
+offset_left = -2.0
+offset_right = 2.0
+offset_bottom = 27.0
+grow_horizontal = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+max_value = 3.0
+value = 3.0
+script = ExtResource("8_s3bbs")
+metadata/_edit_use_anchors_ = true
 
 [connection signal="pressed" from="Pause node/CanvasLayer/Control/Button" to="Pause node" method="_on_button_pressed"]

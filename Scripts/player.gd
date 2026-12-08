@@ -1,5 +1,6 @@
 extends CharacterBody2D
 
+class_name Player
 @export var Stats: PlayerStats
 @export var JumpForceMultiplier: float
 @export var StaminaDrainRate: float
@@ -12,9 +13,14 @@ var currentHealth: int
 func _ready():
 	currentHealth = Stats.MaxHealth
 	currentStamina = Stats.MaxGlideStamina
+	
+@onready var health_bar = $"../CanvasLayer2/HealthBar"
+
+
 
 func TakeDamage(Damage):
 	currentHealth -= Damage
+	health_bar.value = currentHealth
 	if currentHealth == 0:
 		die()
 	
@@ -59,3 +65,6 @@ func Jump() -> void:
 	velocity.y = -trueJumpForce
 	if not is_on_floor():
 		currentAirJumps += 1
+
+
+	
