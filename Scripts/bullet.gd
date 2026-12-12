@@ -1,6 +1,6 @@
 extends Area2D
 
-@export var speed = 400
+var speed: float = 0
 @export var direction = Vector2.LEFT
 @export var damage = 1 
 
@@ -13,7 +13,7 @@ func _on_body_entered(body):
 	
 
 func _physics_process(delta):
-	position += direction * speed * delta
+	position += direction * speed
 	
 func _ready():
 	body_entered.connect(_on_body_entered)

@@ -8,6 +8,9 @@
 scale = Vector2(0.1, 0.1)
 script = ExtResource("1_v4tsq")
 MoveTime = 5.0
+Red = 1.0
+Green = 1.0
+Blue = 1.0
 SpawnScene = ExtResource("2_v4tsq")
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=1051476536]

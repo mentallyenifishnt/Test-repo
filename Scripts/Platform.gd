@@ -1,7 +1,7 @@
 extends CharacterBody2D
 class_name Platform
 
-@export var MoveSpeed: float
+var speed: float = 0
 @export var Size: float 
 
 func _ready() -> void:
@@ -9,7 +9,7 @@ func _ready() -> void:
 	$CollisionShape2D.scale.x = Size
 
 func _physics_process(_delta: float) -> void:
-	position.x -= MoveSpeed
+	position.x -= speed
 	pass
 
 func _on_timer_timeout() -> void:

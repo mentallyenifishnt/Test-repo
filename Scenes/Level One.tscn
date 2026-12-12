@@ -4,10 +4,10 @@
 [ext_resource type="PackedScene" uid="uid://cqs0fv8ytarnj" path="res://Scenes/Player.tscn" id="1_wss3j"]
 [ext_resource type="Texture2D" uid="uid://d04aeigorso2u" path="res://Images/Sprites/icon.svg" id="2_smgeq"]
 [ext_resource type="PackedScene" uid="uid://m78e7gpraocs" path="res://Scenes/bullet.tscn" id="5_q28ef"]
+[ext_resource type="PackedScene" uid="uid://cxxqf1ni7872r" path="res://Scenes/LilyPad.tscn" id="5_tovyt"]
 [ext_resource type="PackedScene" uid="uid://dx7hjwyihmspf" path="res://Scenes/Spawner.tscn" id="5_wpeww"]
 [ext_resource type="Script" uid="uid://cui8lrleh2efh" path="res://Scripts/pause.gd" id="6_q28ef"]
-[ext_resource type="PackedScene" uid="uid://b5vruf3csjsvc" path="res://Scenes/light_orb.tscn" id="7_tm3c5"]
-[ext_resource type="Script" uid="uid://8lyoavw8ckje" path="res://Scenes/HealthBar.gd" id="8_s3bbs"]
+[ext_resource type="Script" uid="uid://8lyoavw8ckje" path="res://Scripts/HealthBar.gd" id="8_s3bbs"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_n3rge"]
 size = Vector2(124.99997, 128.94737)
@@ -61,20 +61,37 @@ shape = SubResource("RectangleShape2D_n3rge")
 [node name="Player spot" type="Node2D" parent="Ground" unique_id=156190550]
 position = Vector2(-48.17204, -142.22218)
 
-[node name="PlatformSpawner" parent="." unique_id=931442964 node_paths=PackedStringArray("Player") instance=ExtResource("5_wpeww")]
+[node name="===SPAWNERS===" type="Node" parent="." unique_id=910173716]
+
+[node name="Lilypad Spawner" parent="===SPAWNERS===" unique_id=1356526119 node_paths=PackedStringArray("Follow") instance=ExtResource("5_wpeww")]
+position = Vector2(1117, 530)
+MaxPosition = 43.0
+MinPosition = -43.0
+Follow = NodePath("../../Ground")
+ObjectVelocity = 10.0
+Red = 0.0
+Blue = 0.0
+SpawnScene = ExtResource("5_tovyt")
+
+[node name="PlatformSpawner" parent="===SPAWNERS===" unique_id=931442964 node_paths=PackedStringArray("Follow") instance=ExtResource("5_wpeww")]
 position = Vector2(1008.99994, 324.99997)
 MaxPosition = 300.0
 MinPosition = 40.0
-Player = NodePath("../Player")
+Follow = NodePath("../../Player")
 MoveTime = 3.5
+ObjectVelocity = 5.0
+Red = 0.0
+Green = 0.0
 MinPlatformLength = 4.0
 MaxPlatformLength = 10.0
 
-[node name="BulletSpawner" parent="." unique_id=1356526119 node_paths=PackedStringArray("Player") instance=ExtResource("5_wpeww")]
+[node name="BulletSpawner" parent="===SPAWNERS===" unique_id=1607435070 node_paths=PackedStringArray("Follow") instance=ExtResource("5_wpeww")]
 position = Vector2(1008.99994, 325.99997)
 MaxPosition = 30.0
 MinPosition = 50.0
-Player = NodePath("../Player")
+Follow = NodePath("../../Player")
+ObjectVelocity = 5.0
+Green = 0.0
 SpawnScene = ExtResource("5_q28ef")
 
 [node name="Pause node" type="Node" parent="." unique_id=1700459297 node_paths=PackedStringArray("Canvas")]
@@ -106,9 +123,6 @@ offset_right = 607.0
 offset_bottom = 167.0
 action_mode = 0
 text = "Resume"
-
-[node name="Light Orb" parent="." unique_id=1571198115 instance=ExtResource("7_tm3c5")]
-position = Vector2(101, 188)
 
 [node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=490210430]
 
