@@ -12,7 +12,7 @@ func _on_body_entered(body):
 
 	
 
-func _physics_process(delta):
+func _physics_process(_delta):
 	position += direction * speed
 	
 func _ready():

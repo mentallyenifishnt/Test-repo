@@ -7,6 +7,13 @@
 
 [node name="Light Orb" type="Area2D" unique_id=1571198115]
 script = ExtResource("2_t2776")
+MaxStartingVelocity = 8.0
+MinStartingVelocity = 5.0
+Gravity = 2.0
+Deceleration = 7.0
+Acceleration = 15.0
+LifeTime = 1.1
+MaxSpeed = 10.0
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=97440662]
 scale = Vector2(0.02, 0.02)
