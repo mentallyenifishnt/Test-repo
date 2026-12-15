@@ -2,12 +2,17 @@
 
 [ext_resource type="Texture2D" uid="uid://kfw4l5k24qmb" path="res://Images/Sprites/Screenshot 2026-11-21 214158.png" id="1_cxaol"]
 [ext_resource type="Script" uid="uid://6k2k7uuknmx0" path="res://Scripts/Spawner.gd" id="1_v4tsq"]
+[ext_resource type="Script" uid="uid://cm72ph57w6tfi" path="res://Scripts/SpawnerStats.gd" id="2_5jbfu"]
 [ext_resource type="PackedScene" uid="uid://m7yeuqk3ioq6" path="res://Scenes/Platform.tscn" id="2_v4tsq"]
+
+[sub_resource type="Resource" id="Resource_si0ot"]
+script = ExtResource("2_5jbfu")
+metadata/_custom_type_script = "uid://cm72ph57w6tfi"
 
 [node name="PlatformSpawner" type="Node2D" unique_id=1356526119]
 scale = Vector2(0.1, 0.1)
 script = ExtResource("1_v4tsq")
-MoveTime = 5.0
+Stats = SubResource("Resource_si0ot")
 Red = 1.0
 Green = 1.0
 Blue = 1.0
