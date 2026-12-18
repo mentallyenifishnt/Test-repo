@@ -1,0 +1,25 @@
+[gd_scene format=3 uid="uid://dcbe13kitfbek"]
+
+[ext_resource type="Script" uid="uid://cm05u8kdsjieo" path="res://Scripts/health_orb.gd" id="1_24v5a"]
+[ext_resource type="Texture2D" uid="uid://c3tfhy5t4nor8" path="res://Images/Sprites/healing orb.png" id="2_etx3y"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_phnof"]
+radius = 22.0
+
+[node name="health Orb" type="Area2D" unique_id=1641578589]
+script = ExtResource("1_24v5a")
+MaxStartingVelocity = 8.0
+MinStartingVelocity = 5.0
+Gravity = 2.0
+Deceleration = 7.0
+Acceleration = 15.0
+LifeTime = 1.5
+MaxSpeed = 8.0
+HealingAmount = 1
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=808765527]
+scale = Vector2(0.03, 0.03)
+texture = ExtResource("2_etx3y")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=2116568714]
+shape = SubResource("CircleShape2D_phnof")

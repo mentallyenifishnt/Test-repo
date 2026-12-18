@@ -4,3 +4,4 @@
 
 [resource]
 script = ExtResource("1_spjc7")
+CurrentSpeed = 6.0

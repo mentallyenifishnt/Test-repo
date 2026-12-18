@@ -23,7 +23,12 @@ func TakeDamage(Damage):
 	health_bar.value = currentHealth
 	if currentHealth == 0:
 		die()
-	
+
+func Heal(Health):
+	if currentHealth < Stats.MaxHealth:
+		currentHealth += Health
+	print(currentHealth)
+
 func die():
 	get_tree().reload_current_scene()
 
