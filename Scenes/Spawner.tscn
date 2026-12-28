@@ -9,6 +9,9 @@
 scale = Vector2(0.1, 0.1)
 script = ExtResource("1_v4tsq")
 Stats = ExtResource("2_5jbfu")
+MoveMaxTime = 10.0
+MoveMinTime = 3.0
+StartTime = 5.0
 Red = 1.0
 Green = 1.0
 Blue = 1.0

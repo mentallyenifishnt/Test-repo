@@ -1,13 +1,13 @@
 extends Area2D
 
-var speed: float = 0
 @export var Bounce: float
 var multiplier = 100
 @export var LightOrb: PackedScene
 @export var HealthOrb: PackedScene
+@export var speed: CurrentSpeed
 
 func _physics_process(_delta: float) -> void:
-	position.x -= speed
+	position.x -= speed.currentSpeed
 
 func _on_body_entered(body: Node2D) -> void:
 	var bounceForce = Bounce * multiplier

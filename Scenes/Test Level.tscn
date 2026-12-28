@@ -70,7 +70,7 @@ MaxPosition = 45.0
 MinPosition = -45.0
 MoveTime = 10.0
 Red = 0.0
-Blue = 0.0
+Blue = 0.195
 SpawnScene = ExtResource("5_tovyt")
 
 [node name="PlatformSpawner" parent="===SPAWNERS===" unique_id=931442964 node_paths=PackedStringArray("Follow") instance=ExtResource("5_wpeww")]
@@ -81,7 +81,7 @@ MinPosition = 10.0
 MoveTime = 6.0
 MinPlatformLength = 5.0
 MaxPlatformLength = 25.0
-Red = 0.0
+Red = 0.175
 Green = 0.0
 
 [node name="BulletSpawner" parent="===SPAWNERS===" unique_id=1607435070 node_paths=PackedStringArray("Follow") instance=ExtResource("5_wpeww")]
@@ -91,6 +91,7 @@ MaxPosition = 100.0
 MinPosition = 100.0
 MoveTime = 5.0
 Green = 0.0
+Blue = 0.725
 SpawnScene = ExtResource("5_q28ef")
 
 [node name="Pause node" type="Node" parent="." unique_id=1700459297 node_paths=PackedStringArray("Canvas")]

@@ -2,6 +2,7 @@
 
 [ext_resource type="Script" uid="uid://bi565kbnwiabp" path="res://Scripts/Platform.gd" id="1_8n7cf"]
 [ext_resource type="Texture2D" uid="uid://d04aeigorso2u" path="res://Images/Sprites/icon.svg" id="2_kti7u"]
+[ext_resource type="Resource" uid="uid://cjx0l7cv6gfbv" path="res://Resouces/CurrentSpeed.tres" id="2_vayem"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_1405d"]
 size = Vector2(126.53067, 103.70372)
@@ -11,7 +12,7 @@ scale = Vector2(1, 0.2)
 platform_on_leave = 2
 platform_floor_layers = 0
 script = ExtResource("1_8n7cf")
-MoveSpeed = 5.0
+speed = ExtResource("2_vayem")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=968568867]
 position = Vector2(0.3139717, -1.1368682e-13)

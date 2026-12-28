@@ -4,6 +4,7 @@
 [ext_resource type="PackedScene" uid="uid://b5vruf3csjsvc" path="res://Scenes/light_orb.tscn" id="2_2lbho"]
 [ext_resource type="Texture2D" uid="uid://i4ilq1s3q30y" path="res://Images/Sprites/lily pad.png" id="2_jnqoq"]
 [ext_resource type="PackedScene" uid="uid://dcbe13kitfbek" path="res://Scenes/health_orb.tscn" id="3_2lbho"]
+[ext_resource type="Resource" uid="uid://cjx0l7cv6gfbv" path="res://Resouces/CurrentSpeed.tres" id="4_sc761"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_n3rge"]
 size = Vector2(1717, 344)
@@ -14,6 +15,7 @@ script = ExtResource("1_es3gj")
 Bounce = 25.0
 LightOrb = ExtResource("2_2lbho")
 HealthOrb = ExtResource("3_2lbho")
+speed = ExtResource("4_sc761")
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=1544919754]
 position = Vector2(0, -999)
