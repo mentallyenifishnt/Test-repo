@@ -3,6 +3,7 @@ extends Resource
 
 @export var currentSpeed: float
 
-func UpdateSpeed(score):
-	currentSpeed += score/5
-	print(CurrentSpeed)
+
+func UpdateSpeed(level):
+	currentSpeed += level * 0.7
+	print(currentSpeed)

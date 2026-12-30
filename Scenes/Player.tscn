@@ -46,3 +46,5 @@ shape = SubResource("RectangleShape2D_wpeww")
 [node name="Score" type="Node" parent="." unique_id=1162226568]
 script = ExtResource("4_dewec")
 speed = ExtResource("5_5ixxa")
+nextLevelCap = 120
+growthRate = 0.02

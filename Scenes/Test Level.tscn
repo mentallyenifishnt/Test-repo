@@ -14,6 +14,10 @@ size = Vector2(124.99997, 128.94737)
 
 [sub_resource type="LabelSettings" id="LabelSettings_n3rge"]
 
+[sub_resource type="LabelSettings" id="LabelSettings_xd6yr"]
+
+[sub_resource type="LabelSettings" id="LabelSettings_rvxp7"]
+
 [sub_resource type="GDScript" id="GDScript_tovyt"]
 script/source = "extends CanvasLayer
 
@@ -68,7 +72,6 @@ position = Vector2(1131, 549)
 Follow = NodePath("../../Ground")
 MaxPosition = 45.0
 MinPosition = -45.0
-MoveTime = 10.0
 Red = 0.0
 Blue = 0.195
 SpawnScene = ExtResource("5_tovyt")
@@ -78,7 +81,6 @@ position = Vector2(1008.99994, 324.99997)
 Follow = NodePath("../../Player")
 MaxPosition = 100.0
 MinPosition = 10.0
-MoveTime = 6.0
 MinPlatformLength = 5.0
 MaxPlatformLength = 25.0
 Red = 0.175
@@ -89,7 +91,6 @@ position = Vector2(1008.99994, 325.99997)
 Follow = NodePath("../../Player")
 MaxPosition = 100.0
 MinPosition = 100.0
-MoveTime = 5.0
 Green = 0.0
 Blue = 0.725
 SpawnScene = ExtResource("5_q28ef")
@@ -124,16 +125,34 @@ offset_bottom = 167.0
 action_mode = 0
 text = "Resume"
 
-[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=490210430]
+[node name="score" type="CanvasLayer" parent="." unique_id=490210430]
 
-[node name="Label" type="Label" parent="CanvasLayer" unique_id=1609835045]
+[node name="overall Score" type="Label" parent="score" unique_id=1609835045]
 unique_name_in_owner = true
-offset_left = 23.0
-offset_top = 19.0
-offset_right = 84.0
-offset_bottom = 42.0
+offset_left = 1002.0
+offset_top = 7.0
+offset_right = 1063.0
+offset_bottom = 30.0
 text = "Score: 0"
 label_settings = SubResource("LabelSettings_n3rge")
+
+[node name="Current Level" type="Label" parent="score" unique_id=810916683]
+unique_name_in_owner = true
+offset_left = 24.0
+offset_top = -1.0
+offset_right = 70.0
+offset_bottom = 22.0
+text = "LVL: 1"
+label_settings = SubResource("LabelSettings_xd6yr")
+
+[node name="Req score for Next Level" type="Label" parent="score" unique_id=1415640798]
+unique_name_in_owner = true
+offset_left = 23.0
+offset_top = 33.0
+offset_right = 113.0
+offset_bottom = 56.0
+text = "Next Level: "
+label_settings = SubResource("LabelSettings_rvxp7")
 
 [node name="Health Bar" type="CanvasLayer" parent="." unique_id=78206320]
 script = SubResource("GDScript_tovyt")
