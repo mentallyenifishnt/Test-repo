@@ -45,3 +45,6 @@ func _physics_process(delta: float) -> void:
 	
 	position.y += y_velocity
 	position.x += x_velocity
+	
+	for body in get_overlapping_bodies():
+		_on_body_entered(body)
