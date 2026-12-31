@@ -4,8 +4,14 @@
 [ext_resource type="Texture2D" uid="uid://c6gd1ticnbc5t" path="res://Images/Sprites/T_idle.png" id="1_rpqav"]
 [ext_resource type="Resource" uid="uid://xvc6t3y7o2xn" path="res://Resouces/PlayerStats.tres" id="2_gntrk"]
 [ext_resource type="Script" uid="uid://bwvhwgbjb1lg6" path="res://Scripts/Score.gd" id="4_dewec"]
+[ext_resource type="Texture2D" uid="uid://ce4pocrv18wut" path="res://Images/Image Sequences/Timeline 1_0000.png" id="4_glx4g"]
 [ext_resource type="Texture2D" uid="uid://dxjr6bvfxpsf5" path="res://Images/Sprites/slide.png" id="4_nn08x"]
 [ext_resource type="Resource" uid="uid://cjx0l7cv6gfbv" path="res://Resouces/CurrentSpeed.tres" id="5_5ixxa"]
+[ext_resource type="Texture2D" uid="uid://csrip4vbk8m5q" path="res://Images/Image Sequences/Timeline 1_0001.png" id="5_miouo"]
+[ext_resource type="Texture2D" uid="uid://lq7wuy0fcxld" path="res://Images/Image Sequences/Timeline 1_0002.png" id="6_o3h8g"]
+[ext_resource type="Texture2D" uid="uid://cou4bjjsixdma" path="res://Images/Image Sequences/Timeline 1_0003.png" id="7_1e7my"]
+[ext_resource type="Texture2D" uid="uid://yjo6eoeomnrl" path="res://Images/Image Sequences/Timeline 1_0004.png" id="8_arntx"]
+[ext_resource type="Texture2D" uid="uid://dewcoj5opuovi" path="res://Images/Image Sequences/Timeline 1_0005.png" id="9_lslt6"]
 
 [sub_resource type="SpriteFrames" id="SpriteFrames_n3rge"]
 animations = [{
@@ -16,6 +22,29 @@ animations = [{
 "loop": 1,
 "name": &"Idle",
 "speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("4_glx4g")
+}, {
+"duration": 1.0,
+"texture": ExtResource("5_miouo")
+}, {
+"duration": 1.0,
+"texture": ExtResource("6_o3h8g")
+}, {
+"duration": 1.0,
+"texture": ExtResource("7_1e7my")
+}, {
+"duration": 1.0,
+"texture": ExtResource("8_arntx")
+}, {
+"duration": 1.0,
+"texture": ExtResource("9_lslt6")
+}],
+"loop": 1,
+"name": &"Parry",
+"speed": 12.0
 }, {
 "frames": [{
 "duration": 1.0,
@@ -32,6 +61,9 @@ size = Vector2(284, 776)
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_52ee3"]
 size = Vector2(1120, 304)
 
+[sub_resource type="CircleShape2D" id="CircleShape2D_ceynx"]
+radius = 332.0241
+
 [node name="Player" type="CharacterBody2D" unique_id=603263584]
 scale = Vector2(0.25, 0.25)
 collision_layer = 3
@@ -45,8 +77,9 @@ StaminaDrainRate = 1.0
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1991714398]
 position = Vector2(-440, -628)
 sprite_frames = SubResource("SpriteFrames_n3rge")
-animation = &"crouching"
+animation = &"Parry"
 autoplay = "Idle"
+frame_progress = 0.1444057
 centered = false
 offset = Vector2(-214.2, 0)
 flip_h = true
@@ -58,6 +91,11 @@ shape = SubResource("RectangleShape2D_wpeww")
 [node name="CrouchHitbox" type="CollisionShape2D" parent="." unique_id=190832702]
 position = Vector2(300, 208)
 shape = SubResource("RectangleShape2D_52ee3")
+disabled = true
+
+[node name="ParryHitbox" type="CollisionShape2D" parent="." unique_id=78749985]
+position = Vector2(92, -100)
+shape = SubResource("CircleShape2D_ceynx")
 disabled = true
 
 [node name="Score" type="Node" parent="." unique_id=1162226568]

@@ -10,3 +10,7 @@ extends Resource
 @export var MaxHealth: int = 3
 @export var MaxAirJumps: int = 1
 @export var DownwardsVelocity: float
+@export var ParryTime: float
+@export var ParryCooldown: float
+@export var ParryJumpForce: float
+@export var ParryHitJumpForce: float

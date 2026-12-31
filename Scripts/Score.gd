@@ -5,7 +5,7 @@ extends Node
 @export var speed: CurrentSpeed
 var score: int
 var currentlevel: int = 1
-var nextLevel: int = 2
+var nextLevel: int = 10
 @export var nextLevelCap: int 
 @export var growthRate: float
 var levelProgress: int = 0
